@@ -1,7 +1,7 @@
 {
 	"private": true,
 	"scripts": {
-		"dev": "npx @tailwindcss/cli@latest -i ./styles.css -o ./docs/tailwindcss-plugin-for-epi.css --postcss --watch --verbose",
+		"dev": "npx @tailwindcss/cli@latest -i ./styles.css -o ./docs/tailwindcss-plugin-for-epi.css --postcss --watch --verbose --minify",
 		"prodbuild": "npx @tailwindcss/cli@latest -i ./styles.css -o ./docs/tailwindcss-plugin-for-epi.css --postcss --minify"
 	},
 	"devDependencies": {
