@@ -1,0 +1,426 @@
+@import "tailwindcss";
+/* @source "./path-to-plugin-files-with-css-class-names/"; */
+
+@plugin "@tailwindcss/forms";
+
+@plugin "@tailwindcss/typography";
+
+/* 
+	Font setup is interpreted by the browser dev tools in the CMS and Optimizely World,
+	you should change these URLs to point to your own font files or ones included in
+	Optimizely's NuGet packages and already in your solution.
+*/
+@font-face {
+	font-family: 'Nudge SemiNormal';
+	src: url('https://certification.optimizely.com/fonts/NudgeSemiNormal/NudgeSemiNormal-SemiNormalRegular.woff2') format('woff2'),
+		url('https://certification.optimizely.com/fonts/NudgeSemiNormal/NudgeSemiNormal-SemiNormalRegular.woff') format('woff');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nudge SemiNormal';
+	src: url('https://certification.optimizely.com/fonts/NudgeSemiNormal/NudgeSemiNormal-SemiNormalSemiBold.woff2') format('woff2'),
+		url('https://certification.optimizely.com/fonts/NudgeSemiNormal/NudgeSemiNormal-SemiNormalSemiBold.woff') format('woff');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nudge SemiNormal';
+	src: url('https://certification.optimizely.com/fonts/NudgeSemiNormal/NudgeSemiNormal-SemiNormalExtraBold.woff2') format('woff2'),
+		url('https://certification.optimizely.com/fonts/NudgeSemiNormal/NudgeSemiNormal-SemiNormalExtraBold.woff') format('woff');
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Die Grotesk B';
+	src: url('https://stcommonui.blob.core.windows.net/brands/optimizely/fonts/die-grotesk/WOFF2/die-grotesk-b-regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Die Grotesk B';
+	src: url('https://stcommonui.blob.core.windows.net/brands/optimizely/fonts/die-grotesk/WOFF2/die-grotesk-b-italic.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Die Grotesk B';
+	src: url('https://stcommonui.blob.core.windows.net/brands/optimizely/fonts/die-grotesk/WOFF2/die-grotesk-b-medium.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Die Grotesk B';
+	src: url('https://stcommonui.blob.core.windows.net/brands/optimizely/fonts/die-grotesk/WOFF2/die-grotesk-b-medium-italic.woff2') format('woff2');
+	font-weight: 500;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Die Grotesk B';
+	src: url('https://stcommonui.blob.core.windows.net/brands/optimizely/fonts/die-grotesk/WOFF2/die-grotesk-b-bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Die Grotesk B';
+	src: url('https://stcommonui.blob.core.windows.net/brands/optimizely/fonts/die-grotesk/WOFF2/die-grotesk-b-bold-italic.woff2') format('woff2');
+	font-weight: 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+@theme {
+	--font-heading: 'Nudge SemiNormal', system-ui, sans-serif;
+    --font-mono: 'ui-monospace', SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    --font-sans: 'Die Grotesk B', system-ui, sans-serif;
+
+	/* Names from earlier version - incomplete */
+	--color-primary: #226b1e;
+	--color-primary-light: #f0f0f2;
+	--color-primary-dark: #d4e0fd;
+	--color-surface-light: #f2f7ed;
+	--color-surface-dark: #e5ecdc;
+	--color-admin: #fff;
+	--color-line: #D8E4CB;
+	--color-copy: #01062b;
+	--color-inactive: #979797;
+	--color-active: #197A94;
+	--color-success: #81c784;
+	--color-info: #fff176;
+	--color-warning: #ffb74d;
+	--color-danger: #8f4764;
+	--color-navigation: #eeffd9;
+
+	/* Brand colors in a more TW like scale */
+	--color-brand-50: #eeffd9;
+	--color-brand-100: #e6ffc7;
+	--color-brand-200: #dfffb8;
+	--color-brand-300: #ceff93;
+	--color-brand-400: #bfff70;
+	--color-brand-500: #abff44;
+	--color-brand-550: #99f141;
+	--color-brand-600: #7ddd3d;
+	--color-brand-700: #3ab533;
+	--color-brand-800: #226b1e;
+	--color-brand-900: #123810;
+	--color-brand-1000: #08251a;
+
+	/* 
+	Some rebrand section found in UI:
+	--color-primary: #226b1e;
+	--color-error: #8f4764;
+	--color-text-primary: #202320;
+	--color-text-secondary: #484e46;
+	--color-text-disabled: #abb499;
+	--color-background-secondary: #eff5eb;
+	--color-background-disabled: #f9fcf8;
+	--color-base: #abff44;
+	--color-border-divider: #e4f0da;
+	--color-border-user-input: #a1ac8d;
+	--color-border-disabled: #d8e4cb;
+	--color-light: #226b1e;
+	--color-highlight: #eeffd9;
+
+	Other colors found in UI:
+	--ax-colors-bg-accent: light-dark(#ABFF44, #ABFF44);
+	--ax-colors-bg-accent-hovered: light-dark(#99F141, #C5FF7E);
+	--ax-colors-bg-accent-light: light-dark(#DFFFB8, #38735D);
+	--ax-colors-bg-accent-pressed: light-dark(#7DDD3D, #D3FF9D);
+	--ax-colors-bg-accent-subtle: light-dark(#EEFFD9, #203526);
+	--ax-colors-bg-avatar-neutral: light-dark(#EFF5EB, #202320);
+	--ax-colors-bg-avatar-purple: light-dark(#EDE9FE, #7C3AED);
+	--ax-colors-bg-default: light-dark(#FFFFFF, #2B2E2B);
+	--ax-colors-bg-default-hovered: light-dark(#5F931F14, #DDE9D20D);
+	--ax-colors-bg-default-inverse: light-dark(#252825, #F9FCF8);
+	--ax-colors-bg-default-inverse-hovered: light-dark(#383E38, #D2DEC2);
+	--ax-colors-bg-default-inverse-pressed: light-dark(#2B2E2B, #D2DEC2);
+	--ax-colors-bg-default-pressed: light-dark(#5E8B2729, #DDE9D224);
+	--ax-colors-bg-error: light-dark(#A95A77, #803F3F);
+	--ax-colors-bg-error-hovered: light-dark(#8F4764, #904A4A);
+	--ax-colors-bg-error-light: light-dark(#FFC1D3, #593030);
+	--ax-colors-bg-error-pressed: light-dark(#5D2E41, #A85C5C);
+	--ax-colors-bg-error-subtle: light-dark(#FFDFE8, #3E2D2D);
+	--ax-colors-bg-error-subtlest: light-dark(#FFF1F5, #372C2C);
+	--ax-colors-bg-information: light-dark(#036988, #036988);
+	--ax-colors-bg-information-light: light-dark(#91DBDA, #01303E);
+	--ax-colors-bg-information-subtle: light-dark(#E2F5F5, #1E3140);
+	--ax-colors-bg-message-neutral: light-dark(#F5F6F7, #3C3D40);
+	--ax-colors-bg-overlay: light-dark(#393E3252, #393E3252);
+	--ax-colors-bg-page: light-dark(#F9FCF8, #252825);
+	--ax-colors-bg-pill-default: light-dark(#D8E4CB, #484E46);
+	--ax-colors-bg-pill-hovered: light-dark(#D2DEC2, #616755);
+	--ax-colors-bg-secondary: light-dark(#EFF5EB, #202320);
+	--ax-colors-bg-secondary-hovered: light-dark(#EFF5EB, #DDE9D224);
+	--ax-colors-bg-spinner-default: light-dark(#202320, #F6FAF3);
+	--ax-colors-bg-spinner-inverse: light-dark(#F6FAF3, #F6FAF3);
+	--ax-colors-bg-success: light-dark(#ABFF44, #ABFF44);
+	--ax-colors-bg-success-hovered: light-dark(#197050, #80B09F);
+	--ax-colors-bg-success-light: light-dark(#BCD5CC, #114C36);
+	--ax-colors-bg-success-subtle: light-dark(#EEFFD9, #123810);
+	--ax-colors-bg-tertiary: light-dark(#EFF5EB, #202320);
+	--ax-colors-bg-tertiary-hovered: light-dark(#D2DEC2, #DDE9D224);
+	--ax-colors-bg-warning: light-dark(#FFC84B, #F79008);
+	--ax-colors-bg-warning-hovered: light-dark(#DC6903, #FDB022);
+	--ax-colors-bg-warning-light: light-dark(#FEDF88, #7A2E0D);
+	--ax-colors-bg-warning-subtle: light-dark(#FEF1C6, #3A2D1A);
+	--ax-colors-border-accent: light-dark(#ABFF44, #CEFF93);
+	--ax-colors-border-control: light-dark(#A1AC8D, #717863);
+	--ax-colors-border-control-hovered: light-dark(#717863, #A1AC8D);
+	--ax-colors-border-default: light-dark(#D8E4CB, #484E46);
+	--ax-colors-border-disabled: light-dark(#5D813121, #DDE9D238);
+	--ax-colors-border-error: light-dark(#A95A77, #FCA5A5);
+	--ax-colors-border-focus: light-dark(#197A94, #409AAB);
+	--ax-colors-border-focus-error: light-dark(#E284A0, #FF99B6);
+	--ax-colors-border-secondary: light-dark(#E4F0DA, #383E38);
+	--ax-colors-border-success: light-dark(#5F9B85, #5F9B85);
+	--ax-colors-border-tertiary: light-dark(#E4F0DA, #383E38);
+	--ax-colors-border-warning: light-dark(#F79008, #F79008);
+	--ax-colors-fg-accent: light-dark(#ABFF44, #ABFF44);
+	--ax-colors-fg-accent-hovered: light-dark(#3AB533, #BFFF70);
+	--ax-colors-fg-accent-strong: light-dark(#226B1E, #CEFF93);
+	--ax-colors-fg-avatar-neutral: light-dark(#484E46, #B2BD9E);
+	--ax-colors-fg-avatar-purple: light-dark(#5B21B6, #FFFFFF);
+	--ax-colors-fg-black: light-dark(#202320, #202320);
+	--ax-colors-fg-default: light-dark(#202320, #D2DEC2);
+	--ax-colors-fg-default-inverse: light-dark(#FFFFFF, #202320);
+	--ax-colors-fg-disabled: light-dark(#A1AC8D, #717863);
+	--ax-colors-fg-error: light-dark(#8F4764, #FCA5A5);
+	--ax-colors-fg-error-hovered: light-dark(#5D2E41, #E284A0);
+	--ax-colors-fg-error-light: light-dark(#FF99B6, #A95A77);
+	--ax-colors-fg-error-strong: light-dark(#5D2E41, #FCA5A5);
+	--ax-colors-fg-information: light-dark(#197A94, #93C5FD);
+	--ax-colors-fg-information-light: light-dark(#60B4BE, #60B4BE);
+	--ax-colors-fg-information-strong: light-dark(#036988, #93C5FD);
+	--ax-colors-fg-link-default: light-dark(#226B1E, #3AB533);
+	--ax-colors-fg-link-default-hovered: light-dark(#123810, #7DDD3D);
+	--ax-colors-fg-link-inverse: light-dark(#FFFFFF, #202320);
+	--ax-colors-fg-link-subtle: light-dark(#202320, #D2DEC2);
+	--ax-colors-fg-link-visited: light-dark(#6D28D9, #7C3AED);
+	--ax-colors-fg-secondary: light-dark(#484E46, #B2BD9E);
+	--ax-colors-fg-spinner-default: light-dark(#08251A, #D8E4CB);
+	--ax-colors-fg-spinner-inverse: light-dark(#FFFFFF, #08251A);
+	--ax-colors-fg-success: light-dark(#3AB533, #86EFAC);
+	--ax-colors-fg-success-hovered: light-dark(#226B1E, #ABFF44);
+	--ax-colors-fg-success-light: light-dark(#CEFF93, #3AB533);
+	--ax-colors-fg-success-strong: light-dark(#226B1E, #ABFF44);
+	--ax-colors-fg-tertiary: light-dark(#616755, #A1AC8D);
+	--ax-colors-fg-warning: light-dark(#F79008, #FCD34D);
+	--ax-colors-fg-warning-hovered: light-dark(#DC6903, #DC6903);
+	--ax-colors-fg-warning-inverse: light-dark(#484E46, #484E46);
+	--ax-colors-fg-warning-light: light-dark(#FFC84B, #DC6903);
+	--ax-colors-fg-warning-strong: light-dark(#B54707, #FCD34D); */
+}
+
+@layer utilities {
+	.table-wrapper {
+		max-width: 100%;
+		overflow-x: auto;
+	}
+
+	.prose a, .default-link {
+		@apply text-primary underline font-medium hover:bg-yellow-200 hover:text-gray-900 hover:no-underline focus:bg-yellow-200 focus:text-gray-900 focus:no-underline;
+	}
+
+	/* Some extracted components */
+	.epi-primary {
+		@apply inline-block bg-brand-500 text-copy px-4 py-2 font-sans rounded-lg cursor-pointer focus:outline-2 focus:outline-solid focus:outline-offset-3;
+	}
+
+	.epi-danger {
+		@apply inline-block bg-danger text-white px-4 py-2 font-sans rounded-lg cursor-pointer focus:outline-2 focus:outline-solid focus:outline-offset-3;
+	}
+
+	.epi-flat {
+		@apply inline-block bg-surface-dark text-black px-4 py-2 font-sans rounded-lg cursor-pointer focus:outline-2 focus:outline-solid focus:outline-offset-3;
+	}
+
+	/* CSS spinner from https://codepen.io/AshutoshD/pen/dMEGqM */
+
+	/* Absolute Center Spinner */
+	.loading {
+		position: fixed;
+		z-index: 999;
+		height: 2em;
+		width: 2em;
+		overflow: show;
+		margin: auto;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		right: 0;
+		visibility: hidden;
+	}
+
+	/* Transparent Overlay */
+	.loading:before {
+		content: '';
+		display: block;
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(0,0,0,0.3);
+	}
+
+	/* :not(:required) hides these rules from IE9 and below */
+	.loading:not(:required) {
+		/* hide "loading..." text */
+		font: 0/0 a;
+		color: transparent;
+		text-shadow: none;
+		background-color: transparent;
+		border: 0;
+	}
+
+	.loading:not(:required):after {
+		content: '';
+		display: block;
+		font-size: 10px;
+		width: 1em;
+		height: 1em;
+		margin-top: -0.5em;
+		-webkit-animation: spinner 1500ms infinite linear;
+		-moz-animation: spinner 1500ms infinite linear;
+		-ms-animation: spinner 1500ms infinite linear;
+		-o-animation: spinner 1500ms infinite linear;
+		animation: spinner 1500ms infinite linear;
+		border-radius: 0.5em;
+		-webkit-box-shadow: rgba(0, 0, 0, 0.75) 1.5em 0 0 0, rgba(0, 0, 0, 0.75) 1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) 0 1.5em 0 0, rgba(0, 0, 0, 0.75) -1.1em 1.1em 0 0, rgba(0, 0, 0, 0.5) -1.5em 0 0 0, rgba(0, 0, 0, 0.5) -1.1em -1.1em 0 0, rgba(0, 0, 0, 0.75) 0 -1.5em 0 0, rgba(0, 0, 0, 0.75) 1.1em -1.1em 0 0;
+		box-shadow: rgba(0, 0, 0, 0.75) 1.5em 0 0 0, rgba(0, 0, 0, 0.75) 1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) 0 1.5em 0 0, rgba(0, 0, 0, 0.75) -1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) -1.5em 0 0 0, rgba(0, 0, 0, 0.75) -1.1em -1.1em 0 0, rgba(0, 0, 0, 0.75) 0 -1.5em 0 0, rgba(0, 0, 0, 0.75) 1.1em -1.1em 0 0;
+	}
+
+	/* Animation */
+	@-webkit-keyframes spinner {
+		0% {
+			-webkit-transform: rotate(0deg);
+			-moz-transform: rotate(0deg);
+			-ms-transform: rotate(0deg);
+			-o-transform: rotate(0deg);
+			transform: rotate(0deg);
+		}
+		100% {
+			-webkit-transform: rotate(360deg);
+			-moz-transform: rotate(360deg);
+			-ms-transform: rotate(360deg);
+			-o-transform: rotate(360deg);
+			transform: rotate(360deg);
+		}
+	}
+	@-moz-keyframes spinner {
+		0% {
+			-webkit-transform: rotate(0deg);
+			-moz-transform: rotate(0deg);
+			-ms-transform: rotate(0deg);
+			-o-transform: rotate(0deg);
+			transform: rotate(0deg);
+		}
+		100% {
+			-webkit-transform: rotate(360deg);
+			-moz-transform: rotate(360deg);
+			-ms-transform: rotate(360deg);
+			-o-transform: rotate(360deg);
+			transform: rotate(360deg);
+		}
+	}
+	@-o-keyframes spinner {
+		0% {
+			-webkit-transform: rotate(0deg);
+			-moz-transform: rotate(0deg);
+			-ms-transform: rotate(0deg);
+			-o-transform: rotate(0deg);
+			transform: rotate(0deg);
+		}
+		100% {
+			-webkit-transform: rotate(360deg);
+			-moz-transform: rotate(360deg);
+			-ms-transform: rotate(360deg);
+			-o-transform: rotate(360deg);
+			transform: rotate(360deg);
+		}
+	}
+	@keyframes spinner {
+		0% {
+			-webkit-transform: rotate(0deg);
+			-moz-transform: rotate(0deg);
+			-ms-transform: rotate(0deg);
+			-o-transform: rotate(0deg);
+			transform: rotate(0deg);
+		}
+		100% {
+			-webkit-transform: rotate(360deg);
+			-moz-transform: rotate(360deg);
+			-ms-transform: rotate(360deg);
+			-o-transform: rotate(360deg);
+			transform: rotate(360deg);
+		}
+	}
+
+	.loading {
+		inset: 0;
+		display: grid;
+		place-items: center;
+		width: auto;
+		height: auto;
+		margin: 0;
+		visibility: visible;
+	}
+
+	.loading::before {
+		position: absolute;
+		inset: 0;
+		width: auto;
+		height: auto;
+		background-color: rgb(0 0 0 / 30%);
+	}
+
+	.loading:not(:required)::after {
+		content: none;
+	}
+
+	.loading-spinner {
+		position: relative;
+		z-index: 1;
+		appearance: none;
+		background-color: transparent;
+		width: 2rem;
+		height: 2rem;
+		border: 0.25rem solid #dedede;
+		border-top-color: var(--color-primary);
+		border-radius: 50%;
+		animation: spinner 1.5s linear infinite;
+	}
+
+	.loading-spinner:indeterminate::-webkit-progress-bar,
+	.loading-spinner:indeterminate::-webkit-progress-value,
+	.loading-spinner:indeterminate::-moz-progress-bar {
+		display: none;
+		background: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.loading-spinner {
+			animation-duration: 6s;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.loading::before {
+			background: transparent;
+		}
+
+		.loading-spinner {
+			border-color: CanvasText;
+			border-top-color: Highlight;
+		}
+	}
+}
